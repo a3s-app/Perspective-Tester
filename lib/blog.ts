@@ -21,6 +21,8 @@ export interface BlogPost {
   date: string;
   dateLabel: string;
   heroImage: string;
+  /** False when the post has no hero of its own; heroImage then holds the logo fallback for cards and sharing. */
+  hasHero?: boolean;
   heroAlt: string;
   heroCredit?: string;
   tags: string[];

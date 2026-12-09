@@ -135,7 +135,8 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
           </div>
         </header>
 
-        {/* Hero image */}
+        {/* Hero image, only when the post has one */}
+        {post.hasHero !== false ? (
         <div className="container-padding-x container mx-auto">
           <div className="mx-auto max-w-4xl py-10 lg:py-12">
             <figure className="flex flex-col gap-3">
@@ -157,9 +158,12 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
             </figure>
           </div>
         </div>
+        ) : null}
 
         {/* Body */}
-        <div className="container-padding-x container mx-auto pb-16 lg:pb-24">
+        <div
+          className={`container-padding-x container mx-auto pb-16 lg:pb-24 ${post.hasHero === false ? "pt-10 lg:pt-12" : ""}`}
+        >
           <div className="mx-auto flex max-w-3xl flex-col gap-6">
             <ArticleBody value={post.body}/>
 

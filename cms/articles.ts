@@ -55,6 +55,7 @@ function common(doc: Article) {
 export function blogPost(doc: NonNullable<POST_QUERY_RESULT>): BlogPost {
   return {
     ...common(doc),
+    hasHero: imageURL(doc.hero) !== "",
     author: {
       name: doc.author?.name ?? "",
       role: doc.author?.role ?? "",
