@@ -27,6 +27,13 @@ export async function POST(request: NextRequest) {
         { error: "Invalid content change" },
         { status: 400 },
       );
+    // The webhook may send the whole document, where slug is a
+    // { current } object rather than a projected string.
+    for (const key of ["slug", "previousSlug"] as const) {
+      const value = body[key] as unknown;
+      if (value && typeof value === "object" && "current" in value)
+        body[key] = (value as { current?: string }).current;
+    }
     const tags = [...new Set(changeTags(body))];
     tags.forEach((tag) => revalidateTag(tag, { expire: 0 }));
     const paths = changePaths(body);
