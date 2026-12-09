@@ -31,7 +31,15 @@ import {
 export function BlogPostPage({ post }: { post: BlogPost }) {
   const content = useSection("blog-post-page", defaults);
 
-  const audioText = getAudioText(post.title, post.description, post.content);
+  // A summary that is just the article's opening paragraph would show twice; the body keeps it, with its links.
+  const leadRepeatsBody =
+    post.content[0]?.type === "paragraph" &&
+    post.content[0].text.trim() === post.description.trim();
+  const audioText = getAudioText(
+    post.title,
+    leadRepeatsBody ? "" : post.description,
+    post.content,
+  );
 
   const renderText = (text: string, links?: BlogLink[]) =>
     toSegments(text, links).map((segment, index) =>
@@ -88,9 +96,11 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
               <h1 className="heading-xl text-balance text-foreground">
                 {post.title}
               </h1>
-              <p className="text-base leading-relaxed text-muted-foreground lg:text-lg">
-                {post.description}
-              </p>
+              {leadRepeatsBody ? null : (
+                <p className="text-base leading-relaxed text-muted-foreground lg:text-lg">
+                  {post.description}
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t pt-6">
                 <div className="flex items-center gap-3">
