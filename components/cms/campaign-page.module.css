@@ -1,0 +1,102 @@
+/* Scoped campaign layouts; shared shell, typography and semantic theme tokens
+   come from the existing app. No styles reach the navbar or footer. */
+.campaign {
+  color: var(--foreground);
+  background: var(--background);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.campaign h1, .campaign h2, .campaign h3 {
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  margin: 0 0 .75em;
+}
+.campaign h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+.campaign h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.campaign h3 { font-size: 1.2rem; }
+.campaign p { margin: 0 0 1rem; }
+.campaign p:last-child { margin-bottom: 0; }
+.campaign a { color: var(--primary); text-decoration: underline; text-underline-offset: .18em; }
+.campaign a:hover { text-decoration-thickness: .14em; }
+.campaign a:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+.campaign ul, .campaign ol { padding-inline-start: 1.4rem; margin-block: .6rem 1.2rem; }
+.campaign ul { list-style: disc; }
+.campaign ol { list-style: decimal; }
+.campaign li { margin-block: .4rem; }
+.campaign .wrap { width: min(1160px, calc(100% - 3rem)); margin-inline: auto; }
+.campaign .hero { background: var(--secondary); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.campaign .hero-grid, .campaign .grid, .campaign .stats { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.campaign .hero-grid, .segment .hero .grid { grid-template-columns: minmax(0,1.35fr) minmax(0,.85fr); align-items: center; gap: 2.5rem; }
+.campaign .hero-grid > *, .campaign .grid > *, .campaign .stats > * { min-width: 0; }
+.campaign .label, .campaign .eyebrow, .campaign .mast { color: var(--primary); font-weight: 650; }
+.campaign .lead { color: var(--muted-foreground); font-size: clamp(1.12rem,2vw,1.32rem); max-width: 65ch; }
+.campaign .ctas { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.campaign a.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; max-width: 100%; padding: .65rem 1.2rem;
+  border-radius: .55rem; border: 2px solid var(--primary);
+  color: var(--primary-foreground); background: var(--primary);
+  text-decoration: none; font-weight: 650; line-height: 1.3;
+  margin: 0 .4rem .5rem 0;
+}
+.campaign a.btn:hover { text-decoration: underline; }
+.campaign a.btn.alt, .campaign a.btn.secondary {
+  background: var(--background); color: var(--primary);
+}
+.campaign .cover, .campaign .panel {
+  border-radius: .85rem; background: var(--primary); color: var(--primary-foreground);
+  padding: clamp(1.35rem,3vw,2.2rem);
+}
+.campaign .cover { min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+.campaign .cover strong { font-size: 1.65rem; line-height: 1.2; }
+.campaign .cover p { margin: 0; }
+.campaign .panel a, .campaign .cover a { color: inherit; }
+.campaign .section, .service section, .service .related { padding-block: clamp(2rem,4vw,3.5rem); }
+.campaign .section-head { max-width: 760px; margin-bottom: 1.75rem; }
+.campaign .tile, .campaign .stat, .campaign .steps li {
+  padding: 1.35rem; border: 1px solid var(--border);
+  border-radius: .75rem; background: var(--card); color: var(--card-foreground);
+}
+.campaign .tile p, .campaign .steps p, .campaign .section-head p { color: var(--muted-foreground); }
+.campaign .tint { background: var(--secondary); }
+.campaign .steps { display: grid; gap: .75rem; max-width: 850px; }
+.campaign .cta-band { background: var(--primary); color: var(--primary-foreground); }
+.campaign .cta-band .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.campaign .cta-band a { color: inherit; }
+.campaign .cta-band a.btn { color: var(--primary); background: var(--background); border-color: var(--background); }
+.campaign .links li, .campaign .related li { margin-block: .5rem; }
+.campaign .segmentNav { padding-block: 1rem 3rem; }
+.campaign .article-wrap { max-width: 805px; padding-block: clamp(2rem,4vw,3.5rem); }
+.campaign .article-wrap article h2 { margin-top: 2.5rem; }
+.campaign .byline, .campaign .meta, .campaign .foot { color: var(--muted-foreground); font-size: .95rem; }
+.report { background: var(--secondary); padding-block: 1.5rem; }
+.report article { width: min(860px,calc(100% - 2rem)); margin-inline: auto; background: var(--background); border: 1px solid var(--border); border-radius: .75rem; }
+.report .page { padding: clamp(1.3rem,5vw,3rem); border-bottom: 1px solid var(--border); }
+.report .page:last-child { border-bottom: none; }
+.report h3 { margin-top: 1.25rem; }
+.report .mast { font-size: .95rem; margin-bottom: 1.2rem; }
+.report .callout { background: var(--secondary); border-inline-start: 4px solid var(--primary); padding: 1rem 1.2rem; margin-block: 1.25rem; }
+.report .stats { margin-block: 1.25rem; }
+.report .num { display: block; color: var(--primary); font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+.report .small, .report .sources li { font-size: .94rem; }
+.report .foot { margin-top: 1.25rem; }
+.report .toc { scroll-margin-top: 1rem; }
+@media (max-width: 800px) {
+  .campaign .hero-grid, .segment .hero .grid, .campaign .grid { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .campaign .wrap { width: min(1160px, calc(100% - 2rem)); }
+  .campaign .cover { min-height: 180px; }
+}
+@media (max-width: 600px) {
+  .campaign .stats { grid-template-columns: minmax(0,1fr); }
+  .campaign a.btn { margin-inline-end: 0; }
+  .report { padding-block: .5rem; }
+  .report article { width: min(860px,calc(100% - 1rem)); }
+}
+@media (forced-colors: active) {
+  .campaign a:focus-visible { outline: 3px solid Highlight; }
+  .campaign a.btn { border: 2px solid LinkText; }
+  .campaign .callout { border-inline-start-color: CanvasText; }
+}
+
+.articlePage { padding-block: 0; }
