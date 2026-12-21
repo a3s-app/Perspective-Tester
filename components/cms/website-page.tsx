@@ -7,6 +7,7 @@ import { SiteShell } from "@/components/pro-blocks/landing-page/site-shell";
 import { BlogIndexPage } from "@/components/pro-blocks/landing-page/blog-index-page";
 import { NewsIndexPage } from "@/components/pro-blocks/landing-page/news-index-page";
 import { getAllNews, getAllPosts } from "@/cms/articles";
+import { withCampaignPosts } from "@/cms/content/cybersecurity-campaign/review-post";
 import {
   contentMap,
   getPage,
@@ -136,7 +137,7 @@ export async function WebsitePage({ path }: { path: string }) {
   );
 }
 async function BlogListing() {
-  return <BlogIndexPage posts={await getAllPosts()} />;
+  return <BlogIndexPage posts={withCampaignPosts(await getAllPosts())} />;
 }
 async function NewsListing() {
   return <NewsIndexPage items={await getAllNews()} />;

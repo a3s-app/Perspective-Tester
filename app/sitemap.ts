@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getRoutes, getSettings } from "@/cms/server";
 import { getAllGuides, getAllNews, getAllPosts } from "@/cms/articles";
+import { withCampaignPosts } from "@/cms/content/cybersecurity-campaign/review-post";
+import { campaignReviewEnabled } from "@/cms/content/cybersecurity-campaign/review-mode";
+import { BLOG_PATH, CAMPAIGN_HTML_PATHS } from "@/cms/content/cybersecurity-campaign/review-routes";
 export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [settings, pages, posts, news, guides] = await Promise.all([
@@ -24,7 +27,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: p._updatedAt,
         priority: p.path === "/" ? 1 : 0.7,
       })),
-    ...posts
+    // Review builds only: the campaign pages (the article comes in with posts).
+    ...(campaignReviewEnabled()
+      ? CAMPAIGN_HTML_PATHS
+          .filter((path) => path !== BLOG_PATH)
+          .map((path) => ({ url: new URL(path, base).href, priority: 0.6 }))
+      : []),
+    ...withCampaignPosts(posts)
       .filter((p) => !p.seo?.noIndex)
       .map((p) => ({
         url: new URL("/blog/" + p.slug, base).href,

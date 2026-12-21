@@ -18,6 +18,7 @@ const paths = new Set<string>([
   "/services/from-conformance-report-to-fixed-product",
   "/blog/when-security-shuts-people-out-it-stops-being-secure",
 ]);
+export const CAMPAIGN_HTML_PATHS: readonly string[] = [...paths];
 export function isCampaignHtmlPath(path: string) {
   return paths.has(path);
 }

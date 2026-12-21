@@ -4,6 +4,12 @@ import {
   BLOG_PATH, PDF_PATH, REVIEW_PREFIX, REVIEW_PATH_HEADER, isCampaignHtmlPath,
 } from "@/cms/content/cybersecurity-campaign/review-routes";
 
+const HUB_PATH = "/resources/accessibility-and-government-software-sales";
+const SECTION_REDIRECTS: Record<string, string> = {
+  "/resources": HUB_PATH,
+  "/resources/accessibility": HUB_PATH,
+};
+
 const reviewResponseHeaders = {
   "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
   "X-Robots-Tag": "noindex, nofollow",
@@ -21,6 +27,27 @@ export async function proxy(request: NextRequest) {
   }
   if (request.method !== "GET" && request.method !== "HEAD") {
     return NextResponse.next();
+  }
+  // Section parents of the campaign pages have no page of their own; in
+  // review builds send them to the campaign hub unless the CMS has one.
+  const sectionTarget = SECTION_REDIRECTS[path];
+  if (sectionTarget) {
+    try {
+      const [{ publishedClient }, { PAGE_QUERY }] = await Promise.all([
+        import("@/sanity/client"),
+        import("@/sanity/queries"),
+      ]);
+      if ((await publishedClient.fetch(PAGE_QUERY, { path })) !== null) return NextResponse.next();
+      const destination = request.nextUrl.clone();
+      destination.pathname = sectionTarget;
+      const response = NextResponse.redirect(destination, 307);
+      for (const [name, value] of Object.entries(reviewResponseHeaders)) {
+        response.headers.set(name, value);
+      }
+      return response;
+    } catch {
+      return NextResponse.next();
+    }
   }
   if (path !== PDF_PATH && !isCampaignHtmlPath(path)) {
     return NextResponse.next();
@@ -94,5 +121,7 @@ export const config = {
     "/blog/when-security-shuts-people-out-it-stops-being-secure",
     "/resources/accessibility/government-software-sales-report.pdf",
     "/pt-private-campaign-review-462d7544/:path*",
+    "/resources",
+    "/resources/accessibility",
   ],
 };

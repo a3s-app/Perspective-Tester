@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAllGuides, getAllNews, getAllPosts } from "@/cms/articles";
+import { withCampaignPosts } from "@/cms/content/cybersecurity-campaign/review-post";
 import { getRoutes, getSettings } from "@/cms/server";
 import { SiteShell } from "@/components/pro-blocks/landing-page/site-shell";
 import {
@@ -28,7 +29,7 @@ export default async function Page() {
 
   // Pages nested one level under a section, keyed by the section's path.
   const nested: Record<string, SiteMapLink[]> = {
-    "/blog": posts.map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),
+    "/blog": withCampaignPosts(posts).map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),
     "/news": news.map((n) => ({ label: n.title, href: `/news/${n.slug}` })),
     "/guides": guides.map((g) => ({ label: g.title, href: `/guides/${g.slug}` })),
   };

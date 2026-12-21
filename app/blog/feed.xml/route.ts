@@ -1,5 +1,6 @@
 import { getSettings } from "@/cms/server";
 import { getAllPosts } from "@/cms/articles";
+import { withCampaignPosts } from "@/cms/content/cybersecurity-campaign/review-post";
 
 export const dynamic = "force-static";
 
@@ -17,7 +18,7 @@ function escapeXml(value: string): string {
 export async function GET() {
   const settings = await getSettings();
   const SITE_URL = settings.siteURL || "https://perspectivetester.com";
-  const posts = await getAllPosts();
+  const posts = withCampaignPosts(await getAllPosts());
   const lastBuildDate = new Date().toUTCString();
 
   const items = posts

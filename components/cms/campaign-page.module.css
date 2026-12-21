@@ -6,15 +6,20 @@
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
+/* Type scale matches the site's heading-xl / heading-lg classes and the
+   16px -> 18px body copy used by the blog and CMS pages. */
 .campaign h1, .campaign h2, .campaign h3 {
-  font-weight: 650;
-  line-height: 1.18;
-  letter-spacing: -.025em;
+  font-weight: 600;
+  letter-spacing: -.01em;
   margin: 0 0 .75em;
 }
-.campaign h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
-.campaign h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
-.campaign h3 { font-size: 1.2rem; }
+.campaign h1 { font-size: 3rem; line-height: 1; }
+.campaign h2 { font-size: 2.25rem; line-height: 1.111; }
+.campaign h3 { font-size: 1.25rem; line-height: 1.4; }
+.campaign p, .campaign li { font-size: 1rem; line-height: 1.625; }
+.campaign p, .campaign li { color: var(--muted-foreground); }
+.campaign .cover p, .campaign .cover li, .campaign .panel p, .campaign .panel li,
+.campaign .cta-band p { color: inherit; }
 .campaign p { margin: 0 0 1rem; }
 .campaign p:last-child { margin-bottom: 0; }
 .campaign a { color: var(--primary); text-decoration: underline; text-underline-offset: .18em; }
@@ -29,15 +34,16 @@
 .campaign .hero-grid, .campaign .grid, .campaign .stats { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .campaign .hero-grid, .segment .hero .grid { grid-template-columns: minmax(0,1.35fr) minmax(0,.85fr); align-items: center; gap: 2.5rem; }
 .campaign .hero-grid > *, .campaign .grid > *, .campaign .stats > * { min-width: 0; }
-.campaign .label, .campaign .eyebrow, .campaign .mast { color: var(--primary); font-weight: 650; }
-.campaign .lead { color: var(--muted-foreground); font-size: clamp(1.12rem,2vw,1.32rem); max-width: 65ch; }
+.campaign .label, .campaign .eyebrow, .campaign .mast { color: var(--primary); font-weight: 600; }
+.campaign .lead { color: var(--muted-foreground); font-size: 1.125rem; max-width: 65ch; }
 .campaign .ctas { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+/* Matches the site's <Button size="lg">: 40px tall, 14px medium text. */
 .campaign a.btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; max-width: 100%; padding: .65rem 1.2rem;
-  border-radius: .55rem; border: 2px solid var(--primary);
+  min-height: 40px; max-width: 100%; padding: .5rem 1.5rem;
+  border-radius: .5rem; border: 1px solid var(--primary);
   color: var(--primary-foreground); background: var(--primary);
-  text-decoration: none; font-weight: 650; line-height: 1.3;
+  text-decoration: none; font-size: .875rem; font-weight: 500; line-height: 1.3;
   margin: 0 .4rem .5rem 0;
 }
 .campaign a.btn:hover { text-decoration: underline; }
@@ -82,6 +88,13 @@
 .report .small, .report .sources li { font-size: .94rem; }
 .report .foot { margin-top: 1.25rem; }
 .report .toc { scroll-margin-top: 1rem; }
+@media (min-width: 64rem) {
+  .campaign p, .campaign li { font-size: 1.125rem; }
+  .report p, .report li { font-size: 1rem; }
+}
+@media (max-width: 64rem) {
+  .campaign h1, .campaign h2 { font-size: 1.875rem; line-height: 1.2; }
+}
 @media (max-width: 800px) {
   .campaign .hero-grid, .segment .hero .grid, .campaign .grid { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
   .campaign .wrap { width: min(1160px, calc(100% - 2rem)); }
