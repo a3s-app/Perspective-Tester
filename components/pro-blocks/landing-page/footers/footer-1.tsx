@@ -25,6 +25,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Wrench,
 } from "lucide-react";
 
 type FooterLink = {
@@ -94,7 +95,21 @@ function FooterLinks({
   );
 }
 
-export function Footer1({ hideCopyrightYear = false }: { hideCopyrightYear?: boolean }) {
+// Private campaign review only (see SiteShell): the cybersecurity pages.
+const CYBERSECURITY_LINKS: FooterLink[] = [
+  { label: "Accessibility and Government Software Sales", href: "/resources/accessibility-and-government-software-sales", icon: ShieldCheck },
+  { label: "Executive Report", href: "/resources/accessibility/government-software-sales-report", icon: FileText },
+  { label: "Accessibility for Cybersecurity Companies", href: "/services/accessibility-for-cybersecurity-companies", icon: Building2 },
+  { label: "From Conformance Report to Fixed Product", href: "/services/from-conformance-report-to-fixed-product", icon: Wrench },
+];
+
+export function Footer1({
+  hideCopyrightYear = false,
+  showCybersecurity = false,
+}: {
+  hideCopyrightYear?: boolean;
+  showCybersecurity?: boolean;
+}) {
   const { contactEmail: CONTACT_EMAIL } = useSiteSettings();
   const content = useSection("footer-1", defaults, contentIcons);
   const PRODUCT_LINKS: FooterLink[] = content.PRODUCT_LINKS;
@@ -175,11 +190,20 @@ export function Footer1({ hideCopyrightYear = false }: { hideCopyrightYear?: boo
             </nav>
           </div>
 
-          <FooterLinks
-            heading={content.heading_10}
-            links={PRODUCT_LINKS}
-            linkLabel={content.linkLabel_11}
-          />
+          <div className="flex flex-col gap-8">
+            <FooterLinks
+              heading={content.heading_10}
+              links={PRODUCT_LINKS}
+              linkLabel={content.linkLabel_11}
+            />
+            {showCybersecurity ? (
+              <FooterLinks
+                heading="Cybersecurity"
+                links={CYBERSECURITY_LINKS}
+                linkLabel="Footer cybersecurity links"
+              />
+            ) : null}
+          </div>
           <FooterLinks
             heading={content.heading_12}
             links={COMPANY_LINKS}
