@@ -27,9 +27,27 @@ const useIsCurrent = () => {
       : pathname === href || pathname.startsWith(`${href}/`);
 };
 
-const NavMenuItems = ({ compact }: { compact?: boolean }) => {
-  const content = useSection("lp-navbar-1", defaults);
-  const MENU_ITEMS = content.MENU_ITEMS;
+type MenuItem = { label: string; href: string };
+
+/**
+ * Extra items go in just before "Blog". Used only by the private campaign
+ * review build (see SiteShell); production passes none, so the CMS-managed
+ * menu renders exactly as before.
+ */
+const withExtraItems = (items: MenuItem[], extra: MenuItem[]) => {
+  if (extra.length === 0) return items;
+  const at = items.findIndex((item) => item.href === "/blog");
+  const index = at === -1 ? items.length : at;
+  return [...items.slice(0, index), ...extra, ...items.slice(index)];
+};
+
+const NavMenuItems = ({
+  compact,
+  items: MENU_ITEMS,
+}: {
+  compact?: boolean;
+  items: MenuItem[];
+}) => {
 
   const isCurrent = useIsCurrent();
   return (
@@ -58,9 +76,13 @@ const NavMenuItems = ({ compact }: { compact?: boolean }) => {
   );
 };
 
-export function LpNavbar1() {
+export function LpNavbar1({ extraItems = [] }: { extraItems?: MenuItem[] }) {
   const content = useSection("lp-navbar-1", defaults);
-  const MENU_ITEMS = content.MENU_ITEMS;
+  const MENU_ITEMS = withExtraItems(content.MENU_ITEMS, extraItems);
+  // A seventh item overflows the row between 768px and ~875px, so with any
+  // extra item the inline menu waits for lg (1024px) and the hamburger is
+  // used below that. Without extras the breakpoint stays at md (768px).
+  const wide = extraItems.length > 0;
 
   const isCurrentPage = useIsCurrent();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -116,7 +138,9 @@ export function LpNavbar1() {
   }, []);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const mediaQuery = window.matchMedia(
+      wide ? "(min-width: 1024px)" : "(min-width: 768px)",
+    );
 
     const closeMenuOnDesktop = (
       event: MediaQueryList | MediaQueryListEvent,
@@ -132,7 +156,7 @@ export function LpNavbar1() {
     return () => {
       mediaQuery.removeEventListener("change", closeMenuOnDesktop);
     };
-  }, []);
+  }, [wide]);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
@@ -221,8 +245,14 @@ export function LpNavbar1() {
             </Link>
 
             {/* Desktop: nav items + CTAs */}
-            <div className="hidden md:flex md:items-center md:gap-1">
-              <NavMenuItems compact={isCompact} />
+            <div
+              className={
+                wide
+                  ? "hidden lg:flex lg:items-center lg:gap-1"
+                  : "hidden md:flex md:items-center md:gap-1"
+              }
+            >
+              <NavMenuItems compact={isCompact} items={MENU_ITEMS} />
 
               {/* Subtle divider */}
               <div
@@ -267,7 +297,7 @@ export function LpNavbar1() {
             {/* Mobile hamburger - animated icon rotation */}
             <Button
               variant="ghost"
-              className="flex size-9 items-center justify-center rounded-lg md:hidden"
+              className={`flex size-9 items-center justify-center rounded-lg ${wide ? "lg:hidden" : "md:hidden"}`}
               ref={menuButtonRef}
               onClick={toggleMenu}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -301,7 +331,7 @@ export function LpNavbar1() {
               accessibility tree while it is closed. */}
           <div
             id="mobile-navigation-menu"
-            className="overflow-hidden md:hidden"
+            className={`overflow-hidden ${wide ? "lg:hidden" : "md:hidden"}`}
             inert={!isMenuOpen}
             style={{
               display: "grid",
