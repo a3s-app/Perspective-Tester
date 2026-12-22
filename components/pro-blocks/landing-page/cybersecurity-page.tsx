@@ -4,6 +4,7 @@ import {
   Check,
   CodeXml,
   Download,
+  ExternalLink,
   FileCheck2,
   Landmark,
   RefreshCw,
@@ -232,6 +233,18 @@ const CONTAINER = "container-padding-x container mx-auto";
 const SOURCE_LINK =
   "inline-block py-0.5 text-sm font-medium underline underline-offset-4 hover:no-underline";
 
+function NewTabMark() {
+  return (
+    <>
+      <ExternalLink
+        className="ml-1.5 inline h-3.5 w-3.5 align-[-0.125em]"
+        aria-hidden="true"
+      />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </>
+  );
+}
+
 // Lets a long label wrap when text spacing or size is increased on a phone.
 const WRAPPING_BUTTON = "h-auto min-h-10 max-w-full whitespace-normal py-2";
 
@@ -340,9 +353,12 @@ export function CybersecurityPage() {
             {/* The site's focus ring is navy, so it needs a light one here. */}
             <a
               href="https://www.ada.gov/resources/2024-03-08-web-rule/"
+              target="_blank"
+              rel="noopener noreferrer"
               className={`${SOURCE_LINK} mt-8 focus-visible:outline-primary-foreground!`}
             >
               The rule, from the U.S. Department of Justice
+              <NewTabMark />
             </a>
           </div>
         </div>
@@ -373,9 +389,12 @@ export function CybersecurityPage() {
                   </p>
                   <a
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`${SOURCE_LINK} mt-5 text-primary`}
                   >
                     {item.source}
+                    <NewTabMark />
                   </a>
                 </li>
               ))}
