@@ -23,6 +23,7 @@ export function SiteMapPage({
   const company: FooterLink[] = [
     ...content.COMPANY_LINKS,
     ...[
+      { label: "Accessibility for cybersecurity companies", href: "/cybersecurity" },
       { label: "Guides", href: "/guides" },
       { label: "Accessibility Testing Guide", href: "/accessibility-testing-guide" },
     ].filter((extra) => !content.COMPANY_LINKS.some((link) => link.href === extra.href)),

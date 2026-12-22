@@ -3,9 +3,11 @@
 import { useSection } from "@/components/cms/content-provider";
 import defaults from "@/cms/content/capabilities-section.json";
 
+import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tagline } from "@/components/pro-blocks/landing-page/tagline";
 import {
+  ArrowRight,
   FileText,
   ScanSearch,
   GraduationCap,
@@ -65,6 +67,14 @@ export function CapabilitiesSection() {
             </Card>
           ))}
         </div>
+
+        <Link
+          href="/cybersecurity"
+          className="text-primary mx-auto inline-flex items-center gap-2 py-1 text-base font-medium underline underline-offset-4 hover:no-underline"
+        >
+          Accessibility for cybersecurity companies
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

@@ -13,6 +13,7 @@ import {
   Clock,
   Facebook,
   FileText,
+  Landmark,
   Library,
   Map,
   Instagram,
@@ -99,8 +100,23 @@ export function Footer1({ hideCopyrightYear = false }: { hideCopyrightYear?: boo
   const content = useSection("footer-1", defaults, contentIcons);
   const PRODUCT_LINKS: FooterLink[] = content.PRODUCT_LINKS;
   // Code-added links stay until the same link is added to the footer in Sanity.
+  const cybersecurityLink: FooterLink = {
+    label: "Accessibility for cybersecurity companies",
+    href: "/cybersecurity",
+    icon: Landmark,
+  };
+  const companyLinks: FooterLink[] = [...content.COMPANY_LINKS];
+  if (!companyLinks.some((link) => link.href === cybersecurityLink.href)) {
+    // Goes right after Case Studies, or last if that link is removed in Sanity.
+    const caseStudies = companyLinks.findIndex((link) => link.href === "/case-studies");
+    companyLinks.splice(
+      caseStudies === -1 ? companyLinks.length : caseStudies + 1,
+      0,
+      cybersecurityLink,
+    );
+  }
   const COMPANY_LINKS: FooterLink[] = [
-    ...content.COMPANY_LINKS,
+    ...companyLinks,
     ...[
       { label: "Guides", href: "/guides", icon: Library },
       { label: "Accessibility Testing Guide", href: "/accessibility-testing-guide", icon: BookOpen },
